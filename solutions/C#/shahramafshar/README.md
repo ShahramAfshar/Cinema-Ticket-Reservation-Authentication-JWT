@@ -78,3 +78,17 @@ JWT با کلید امن امضا می‌شود.
 
 پیام‌های خطا بدون افشای جزئیات امنیتی.
 
+نحوه اجرا
+ساخت ایمیج:
+
+bash
+docker build -t cinema-api ./src/Cinema.WebApi
+اجرای کانتینر:
+
+bash
+docker run -d -p 5000:80 -p 5001:443 -e JWT_SECRET="یک_کلید_خیلی_طولانی_و_تصادفی" cinema-api
+یا با Compose:
+
+bash
+docker-compose up --build
+
